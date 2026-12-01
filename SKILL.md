@@ -13,7 +13,7 @@ description: Coordinate verification for an OpenSpec change. Initialize artifact
 
 ## Resolve the change
 
-Resolve the requested or unambiguous existing OpenSpec change in its owning control worktree. Use the actual OpenSpec status and resolved change directory and artifact paths. Ask for the change when multiple candidates fit. Read the owning worktree's verification technology notes at `knowledge/technology/verification.md`, available requirements and design, and affected repository or deployment mapping as relevant to the operation.
+Resolve the requested or unambiguous existing OpenSpec change in its owning control worktree. Use the actual OpenSpec status and resolved change directory and artifact paths. Ask for the change when multiple candidates fit. Read available requirements and design and the affected repository or deployment mapping as relevant to the operation.
 
 ## Initialize artifacts
 
@@ -31,9 +31,15 @@ Create both directories directly under the resolved change directory. Confirm ar
 
 Select [testing-skill](../testing-skill/SKILL.md) for deterministic behavior, contracts, validation, or integration paths. Select [evaluation-skill](../evaluation-skill/SKILL.md) for agent or algorithm changes, including prompts, models, tools, retrieval, ranking, or behavior settings. Select both when both apply. If impact is unclear, identify the decision still needed and continue with the scope that is clear. During run, record `Not applicable` and the reason in the report for each excluded workflow.
 
+## Find verification materials
+
+For the selected workflows, use `knowledge/technology/test/index.md` for cases, fixtures, test targets, and tooling, and `knowledge/technology/evaluation/index.md` for traffic, datasets, runners, and metrics. Resolve both from the owning control worktree. Match components to the requirements, technical design, or repository inventory and follow the linked runbooks.
+
+For each material, use the documented component entry first, then an applicable `Default` entry. If neither supplies it or the index is absent, consult `knowledge/technology/verification.md` and then the affected repository's documented suites or benchmarks. Use this order for direct and delegated calls. If a configured source cannot be used, identify its location, owner when known, and the affected prerequisite. Continue independent preparation and use an alternative source only if it is authorized and satisfies the same requirement. During preparation, link selected sources and stable fixture, dataset, or case identifiers from the relevant change artifacts.
+
 ## Check readiness
 
-Resolve the affected checkout or deployed build, intended test endpoint or local runner, tool and dependency versions, test identity and access, fixture availability, and applicable environment health checks. For evaluation, also inspect traffic-source and dataset access, baseline and candidate identities, and runner configuration. Verify the actual test target before running cases or replay.
+Find sources for the applicable workflow using the lookup above. Resolve the affected checkout or deployed build, intended test endpoint or local runner, tool and dependency versions, test identity and access, fixture availability, and applicable environment health checks. For evaluation, also inspect traffic-source and dataset access, baseline and candidate identities, and runner configuration. Verify the actual test target before running cases or replay.
 
 Before execution, check the owning change's delivery record and applicable workspace rules. For a normal delivery change, verify explicit approval for the current technical design, test cases, test data, applicable evaluation plan, and scope. Use the recorded revision or file digests to validate the approval. A missing, pending, declined, or stale approval blocks execution even when Testing or Evaluation was invoked directly. Continue planning or read-only preparation where it is in scope. When the operation is check, return findings without persisting them. During run, record blockers in the affected report and continue independently ready work.
 
