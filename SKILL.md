@@ -5,19 +5,40 @@ description: Coordinate verification for an OpenSpec change. Initialize artifact
 
 # Verify an OpenSpec change
 
-1. Resolve the active change in its owning control worktree. Use the requested or unambiguous change and its OpenSpec status to locate the change directory and schema artifacts. Confirm the change if multiple candidates fit. Read the verification technology notes at `knowledge/technology/verification.md` in the owning control worktree, the available product requirements and design, and the affected repository or deployment mapping.
-2. Initialize both directories directly under the change directory. Create only missing files, using the title and initial state below. Repeated initialization preserves existing files and results.
+## Operations
 
-   | File | Title | Initial state |
-   | --- | --- | --- |
-   | `testing/test-cases.md` | Test Cases | Pending requirements review |
-   | `testing/test-datas.md` | Test Data and Execution | Pending requirements and technical design |
-   | `testing/test-report.md` | Test Report | Pending execution |
-   | `evaluation/evaluation-plan.md` | Evaluation Plan | Pending impact review |
-   | `evaluation/evaluation-report.md` | Evaluation Report | Pending execution |
+- `init --change <id>` resolves an existing change, creates its missing verification artifacts, and reports created and reused files before finishing.
+- `check --change <id>` resolves the change and follows [check readiness](#check-readiness) for the applicable workflows. Report readiness and blockers, then finish. Use read-only inspection for this operation. Defer artifact writes, test cases, replay, deployments, and messages to their respective operations.
+- `run --change <id>` is the default verification workflow. Resolve the change, initialize missing artifacts, select the workflows, and continue through the requested scope. When no narrower scope is requested, prepare, execute when ready and authorized, and report. Resume from current evidence.
 
-3. Select the workflows from the change impact. Select [testing-skill](../testing-skill/SKILL.md) for deterministic behavior, contracts, validation, or integration paths affected by the change. Select [evaluation-skill](../evaluation-skill/SKILL.md) for any agent or algorithm change, including prompts, models, tools, retrieval, ranking, or behavior settings. Select both when both apply. If a workflow does not apply, record `Not applicable` and the reason in its report for the current scope. If impact is unclear, record the decision still needed and start work whose scope is clear.
-4. Check readiness before execution. Resolve the affected checkout or deployed build, the intended test endpoint or local runner, tool and dependency versions, test identity and access, fixture availability, and applicable environment health checks from documented sources. For evaluation, also verify traffic-source and dataset access, baseline and candidate identities, and replay or evaluator configuration. Verify the actual test target before running cases or replay. Missing prerequisites block the affected execution step. Record the check and what is needed in that report, continue available planning, and run independently ready work.
-5. Follow the selected skills through the requested stage. Report each workflow's result for the current scope and link its report. Use `Pass` only when all required workflows have current passing evidence, `Fail` for a confirmed required failure, `Blocked` for missing prerequisites or required evidence, `Pending` while execution remains planned, and `Not applicable` if neither workflow applies. Include outstanding blockers even when a confirmed failure determines the overall result.
+## Resolve the change
 
-For a direct call to a child skill, use the change resolution, initialization, and relevant readiness checks above. The child call continues with its own workflow.
+Resolve the requested or unambiguous existing OpenSpec change in its owning control worktree. Use the actual OpenSpec status and resolved change directory and artifact paths. Ask for the change when multiple candidates fit. Read the owning worktree's verification technology notes at `knowledge/technology/verification.md`, available requirements and design, and affected repository or deployment mapping as relevant to the operation.
+
+## Initialize artifacts
+
+Create both directories directly under the resolved change directory. Confirm artifact paths remain inside that directory. Create only missing files and write each title as a Markdown heading followed by its initial state. Preserve existing files and results when repeating initialization. For standalone init, report what was created or reused and finish.
+
+| File | Title | Initial state |
+| --- | --- | --- |
+| `testing/test-cases.md` | Test Cases | Pending requirements review |
+| `testing/test-datas.md` | Test Data and Execution | Pending requirements and technical design |
+| `testing/test-report.md` | Test Report | Pending execution |
+| `evaluation/evaluation-plan.md` | Evaluation Plan | Pending impact review |
+| `evaluation/evaluation-report.md` | Evaluation Report | Pending execution |
+
+## Select workflows
+
+Select [testing-skill](../testing-skill/SKILL.md) for deterministic behavior, contracts, validation, or integration paths. Select [evaluation-skill](../evaluation-skill/SKILL.md) for agent or algorithm changes, including prompts, models, tools, retrieval, ranking, or behavior settings. Select both when both apply. If impact is unclear, identify the decision still needed and continue with the scope that is clear. During run, record `Not applicable` and the reason in the report for each excluded workflow.
+
+## Check readiness
+
+Resolve the affected checkout or deployed build, intended test endpoint or local runner, tool and dependency versions, test identity and access, fixture availability, and applicable environment health checks. For evaluation, also inspect traffic-source and dataset access, baseline and candidate identities, and runner configuration. Verify the actual test target before running cases or replay.
+
+Before execution, check the owning change's delivery record and applicable workspace rules. For a normal delivery change, verify explicit approval for the current technical design, test cases, test data, applicable evaluation plan, and scope. Use the recorded revision or file digests to validate the approval. A missing, pending, declined, or stale approval blocks execution even when Testing or Evaluation was invoked directly. Continue planning or read-only preparation where it is in scope. When the operation is check, return findings without persisting them. During run, record blockers in the affected report and continue independently ready work.
+
+## Run and report
+
+Follow the selected skills through the requested scope. Reuse current artifacts and evidence. Report each workflow's result and link its report. Use `Pass` when all required workflows have current passing evidence, `Fail` for a confirmed required failure, `Blocked` for a missing prerequisite or required evidence, `Pending` while execution is planned, and `Not applicable` if neither workflow applies. Include outstanding blockers even when a confirmed failure determines the overall result.
+
+When a child skill is called directly, it uses this skill's change resolution and relevant readiness checks. Its run also uses this skill's initialization. The child performs its own workflow within the requested scope.
