@@ -43,6 +43,14 @@ Find sources for the applicable workflow using the lookup above. Resolve the aff
 
 Before execution, check the owning change's delivery record and applicable workspace rules. For a normal delivery change, verify explicit approval for the current technical design, test cases, test data, applicable evaluation plan, and scope. Use the recorded revision or file digests to validate the approval. A missing, pending, declined, or stale approval blocks execution even when Testing or Evaluation was invoked directly. Continue planning or read-only preparation where it is in scope. When the operation is check, return findings without persisting them. During run, record blockers in the affected report and continue independently ready work.
 
+## Program slices
+
+For a program backlink in delivery.md, check the linked decisions.md and slices.md for current plan approval, verified dependencies and an unblocked slice before execution, including direct runs. Confirm contract versions against program.md. Pause affected work on a mismatch and return to planning. Require the ordinary slice gate separately.
+
+After local verification, add the slice's observable path to the program.md regression list and rerun all accumulated paths against the combined target. Record revisions, commands, expected and actual results and report links. A failure or missing evidence prevents verified status. Return results and next action to the plan owner for slices.md.
+
+At completion, write a final acceptance section in program.md. Map every source ID to verified delivery evidence for all assigned slices or an explicit deferred or rejected decision with reason. Report each success measure against its target, cumulative suite verdict and unresolved gaps. Pass only with complete coverage, successful measures and passing required verification.
+
 ## Run and report
 
 Follow the selected skills through the requested scope. Reuse current artifacts and evidence. Report each workflow's result and link its report. Use `Pass` when all required workflows have current passing evidence, `Fail` for a confirmed required failure, `Blocked` for a missing prerequisite or required evidence, `Pending` while execution is planned, and `Not applicable` if neither workflow applies. Include outstanding blockers even when a confirmed failure determines the overall result.
